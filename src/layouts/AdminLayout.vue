@@ -38,11 +38,11 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { PieChartOutlined, UserOutlined, FileOutlined } from '@ant-design/icons-vue'
-
+import type { AuthStore } from '../stores/auth' // 导入类型
 const collapsed = ref(false)
 const selectedKeys = ref(['analysis'])
 const router = useRouter()
-const authStore = useAuthStore()
+const authStore = useAuthStore() as AuthStore // 类型断言
 
 const logout = () => {
   authStore.logout()
